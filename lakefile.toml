@@ -1,0 +1,26 @@
+name = "odd_perfect_radical_eleven_eighteenths"
+version = "0.1.0"
+keywords = ["math", "number-theory", "perfect-numbers", "odd-perfect-numbers", "radical"]
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Assumptions"
+srcDir = "assumptions"
+
+[[lean_lib]]
+name = "Strategy"
+srcDir = "strategy"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

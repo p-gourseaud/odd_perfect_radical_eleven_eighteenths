@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "odd_perfect_radical_pow_eighteen_lt_pow_eleven",
+    "odd_perfect_radical_pow_eighteen_tight",
+    "odd_perfect_radical_pow_thirteen_ochem_blast",
+    "odd_perfect_radical_pow_eight_ochem_blast",
+    "odd_perfect_radical_of_ochem_rao_1500_only",
+    "odd_perfect_radical_of_ochem_rao_2012_2014",
+    "odd_perfect_radical_of_ochem_rao_updated",
+    "descartesSpoof_eleven_eighteenths_filter"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,265 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Elementary 11/18 Radical Bounds and Ochem–Rao Parametric Amplifications for Odd Perfect Numbers"
+  description: >-
+    Unconditional Lean 4 + Mathlib formalization strictly for odd perfect numbers
+    breaking both the 5/8 = 0.625 (PALOMAR-2026-12-22-000137) and 8/13 ≈ 0.61538
+    divisor-chain barriers down to exponent 11/18 ≈ 0.61111 while massively
+    enlarging explicit constants: (1) rad(n)^18 < n^11 unconditionally with
+    kernel-verified zero dependence on n >= 10^17; (2) 10^11 * rad(n)^18 < n^11
+    and 2^37 * rad(n)^18 < n^11 unconditionally (incorporating our formalized
+    elementary bound n >= 10^17), strictly improving Bradley Arthur Taylor's
+    Dec. 2026 asymptotic 73/122 bound (constant 2^100049) throughout
+    n < 2^(451349/7) ≈ 10^19409.94; (3) upgraded unconditional constants
+    2^30 * rad(n)^13 < n^8 (10^9, 512x over 2^21) and 2^23 * rad(n)^8 < n^5
+    (8,000,000, 4x over 2^21); (4) all four outer regimes (alpha >= 5, H1, H2b,
+    H2a, and C1 with r || h) unconditionally below Taylor's 73/122 (<= 55/92);
+    (5) free-K^A conservation yielding pointwise parametric amplifications under
+    Ochem and Rao's published bounds (Math. Comp. 2012 & 2014a: n > 10^1500 and
+    Omega(n) >= 2*omega(n) + 51 -> 10^127/2^422 at 11/18, 10^175/2^582 at 8/13,
+    10^223/2^741 at 5/8) and updated bounds (n > 10^2200, Omega >= 2*omega + 55
+    -> 10^136/2^454 at 11/18, 10^221/2^734 at 8/13, 10^305/2^1014 at 5/8,
+    surpassing 2^1000), passed explicitly with zero global axioms; and (6) an
+    exact Descartes odd-spoof anti-spoof filter on 198585576189 = 22021 * 3003^2.
+  authors:
+    - "Pierre Gourseaud"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Pierre Gourseaud"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11Y50", "68V20"]
+
+sources:
+  - title: "p-gourseaud/perfect-number: Unconditional 11/18 odd-perfect radical bounds and Ochem–Rao amplifications"
+    authors:
+      - "Pierre Gourseaud"
+    id: "https://github.com/p-gourseaud/perfect-number/tree/27acf49369fd7317bb587b58a4a24f08b0786d2e"
+    type: other
+    location: >-
+      GitHub Lean 4 repository, commit 27acf49369fd7317bb587b58a4a24f08b0786d2e,
+      files strategy/Strategy/Proofs/RadicalRegimeOchemCore.lean,
+      RadicalRegimeSubThreeFifthsOuter.lean, RadicalRegimeInnerC1.lean,
+      RadicalRegimeInnerC2.lean, and RadicalRegimeOchemMaster.lean; archived at
+      https://doi.org/10.5281/zenodo.25443766
+    relationship: adapts
+    license: "Apache-2.0"
+    author_endorsement: participated
+    note: >-
+      Original Lean 4 development by Pierre Gourseaud where these 11/18 bounds
+      and Ochem–Rao parametric amplifications first appeared. This standalone
+      repository extracts only the minimal 52-module unconditional dependency
+      closure for Challenge/Solution verification via lake comparator and
+      Palomar registration.
+  - title: "Explicit 5/8 radical bound for perfect numbers (PALOMAR-2026-12-22-000137)"
+    authors:
+      - "Pierre Gourseaud"
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000137"
+    type: other
+    location: "Palomar Registry v1, https://github.com/p-gourseaud/odd_perfect_radical_pow_eight_tight"
+    relationship: background
+    note: >-
+      Prior Palomar-registered 5/8 bound (2,621,440 * rad(n)^8 < n^5 for odd
+      perfect numbers, 2^21 * rad(n)^8 < n^5 for all perfect n > 33,550,336),
+      strictly superseded for odd perfect numbers by the present 11/18, 2^30
+      (8/13), and 2^23 (5/8) bounds.
+  - title: "Odd perfect numbers are greater than 10^1500"
+    authors:
+      - "Pascal Ochem"
+      - "Michaël Rao"
+    id: "https://doi.org/10.1090/S0025-5718-2012-02563-4"
+    type: paper
+    location: "Math. Comp. 81(279) (2012), 1869–1877"
+    relationship: background
+    note: >-
+      Supplies the explicit hypothesis n > 10^1500 used parametrically (with
+      zero global axioms) in Theorems 5 and 6.
+  - title: "On the number of prime factors of an odd perfect number"
+    authors:
+      - "Pascal Ochem"
+      - "Michaël Rao"
+    id: "https://doi.org/10.1090/S0025-5718-2013-02776-7"
+    type: paper
+    location: "Math. Comp. 83(289) (2014), 2435–2439"
+    relationship: background
+    note: >-
+      Supplies the explicit hypothesis Omega(n) >= 2 * omega(n) + 51 (implying
+      K = m / rad(m) >= 3^26 when alpha = 1) used parametrically in Theorem 6.
+  - title: "A radical bound below three fifths for perfect numbers"
+    authors:
+      - "Bradley Arthur Taylor"
+    id: "https://doi.org/10.5281/zenodo.25171201"
+    type: other
+    location: "Hexagon preprint hexagon:2612.01892v1 (Dec. 2026)"
+    relationship: background
+    note: >-
+      Asymptotic exponent 73/122 < 3/5 with explicit constant 2^100049;
+      Theorem 2 strictly improves this bound throughout n < 2^(451349/7) ≈ 10^19409.94.
+
+related_formalizations:
+  - id: "https://github.com/p-gourseaud/perfect-number"
+    relationship: adapts
+    note: >-
+      Parent repository by the same author (commit
+      27acf49369fd7317bb587b58a4a24f08b0786d2e). Extracts only the minimal
+      unconditional closure needed for the 11/18 bounds and Ochem–Rao
+      amplifications, omitting all conditional abc, RH/GRH, and exploratory
+      modules.
+
+status:
+  scope: >-
+    Complete Lean 4 proof of eight statements expressed directly over standard
+    Mathlib definitions (Nat.Perfect, Odd, Nat.primeFactors, Finset.prod,
+    Finset.card, Nat.primeFactorsList, List.length, Nat.Prime) with zero custom
+    definitions in Challenge.lean: four unconditional odd-perfect radical bounds
+    (11/18 zero-10^17, 10^11 & 2^37 at 11/18, 2^30 & 10^9 at 8/13, 2^23 &
+    8,000,000 at 5/8), three pointwise parametric Ochem–Rao amplifications
+    (zero global axioms), and the Descartes odd-spoof anti-spoof filter.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "odd_perfect_radical_pow_eighteen_lt_pow_eleven"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "odd_perfect_radical_pow_eighteen_tight"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "odd_perfect_radical_pow_thirteen_ochem_blast"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "odd_perfect_radical_pow_eight_ochem_blast"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "odd_perfect_radical_of_ochem_rao_1500_only"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "odd_perfect_radical_of_ochem_rao_2012_2014"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "odd_perfect_radical_of_ochem_rao_updated"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "descartesSpoof_eleven_eighteenths_filter"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4"]
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        Multi-role agentic Lean 4 workflow (mathematical strategists, SymPy and
+        exact-integer constant auditor, parallel Lean 4 formalizers, and kernel
+        dependency auditor) gated by Lean v4.37.0 (-DwarningAsError=true) and
+        lake comparator (Lean kernel + NanoDa + con-ron).
+      cost:
+        wall_time: "~3 hours end-to-end (discovery, LP/counterexample verification, 5-module Lean formalization, and standalone extraction)"
+        spend_usd: "subscription-based"
+        hardware: "local Linux workstation + API inference"
+      prompting_notes: >-
+        Combines (i) a zero-exception square-exclusion lemma (t^2 nmid h),
+        (ii) sub-73/122 closure of all four outer branches (<= 55/92),
+        (iii) a Maximal Phi_3-Chain Theorem closing Case C2 with K^18/K^10
+        conservation, and (iv) the exact linear Omega -> K >= 3^c bridge for
+        Ochem–Rao parametric amplification.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed by Pierre Gourseaud with substantial AI assistance (Gemini 4 via
+    Antigravity CLI). All proofs are deterministically checked by Lean's kernel
+    and independent checkers (NanoDa, con-ron) via lake comparator;
+    Challenge.lean was audited manually against standard Mathlib definitions.
+
+fidelity:
+  divergences: >-
+    None. All eight advertised statements in Challenge.lean use exclusively
+    standard Mathlib definitions (Nat.Perfect, Odd, Nat.primeFactors,
+    Finset.prod, Finset.card, Nat.primeFactorsList, List.length, Nat.Prime)
+    with zero custom definitions and zero global axioms. Upstream supporting
+    modules (OmegaSix*, EvenExponentsTight, RadicalRegimeCore) retain
+    decide-checked finite prime-configuration tables for Kühnel's omega >= 6,
+    Brauer/Hagis–McDaniel, and n >= 10^17; direct proof-term traversal confirms
+    that odd_perfect_radical_pow_eighteen_lt_pow_eleven as well as both
+    Ochem–Rao parametric theorems have zero transitive dependence on n >= 10^17,
+    and all five new 11/18 modules contain zero Pocklington primality checks.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Statement surface (Challenge.lean, 126 lines) audited manually by the author
+    for exact fidelity to standard Mathlib definitions; proofs verified
+    mechanically across independent kernels via lake comparator. No external
+    human peer review yet.
+
+alignment:
+  statements:
+    - source: "Unconditional 11/18 radical bound (zero 10^17): rad(n)^18 < n^11"
+      lean: "odd_perfect_radical_pow_eighteen_lt_pow_eleven"
+      module: "Solution"
+      status: "proved"
+      note: "Kernel-verified zero transitive dependence on no_odd_perfect_below_10_pow_17."
+    - source: "Tight unconditional 11/18 bound: 10^11 * rad(n)^18 < n^11 and 2^37 * rad(n)^18 < n^11"
+      lean: "odd_perfect_radical_pow_eighteen_tight"
+      module: "Solution"
+      status: "proved"
+      note: "Beats Taylor's 73/122 bound (constant 2^100049) throughout n < 2^(451349/7) ≈ 10^19409.94."
+    - source: "Upgraded unconditional 8/13 bound: 2^30 * rad(n)^13 < n^8 and 10^9 * rad(n)^13 < n^8"
+      lean: "odd_perfect_radical_pow_thirteen_ochem_blast"
+      module: "Solution"
+      status: "proved"
+      note: "512x constant improvement over 2^21 at 8/13."
+    - source: "Upgraded unconditional 5/8 bound: 2^23 * rad(n)^8 < n^5 and 8,000,000 * rad(n)^8 < n^5"
+      lean: "odd_perfect_radical_pow_eight_ochem_blast"
+      module: "Solution"
+      status: "proved"
+      note: "4x constant improvement over 2^21 and 2.67x over 3,000,000."
+    - source: "Ochem–Rao 2012 (10^1500 <= n alone) amplification: 10^91/2^303 (8/13) and 10^171/2^569 (5/8)"
+      lean: "odd_perfect_radical_of_ochem_rao_1500_only"
+      module: "Solution"
+      status: "proved"
+      note: "Pointwise explicit hypothesis, zero global axioms."
+    - source: "Ochem–Rao Math. Comp. 2012 + 2014a amplification: 10^127/2^422 (11/18), 10^175/2^582 (8/13), 10^223/2^741 (5/8)"
+      lean: "odd_perfect_radical_of_ochem_rao_2012_2014"
+      module: "Solution"
+      status: "proved"
+      note: "Pointwise hypotheses n > 10^1500 and 2*omega(n) + 51 <= Omega(n), zero 10^17 dependence."
+    - source: "Ochem–Rao updated amplification: 10^136/2^454 (11/18), 10^221/2^734 (8/13), 10^305/2^1014 (5/8)"
+      lean: "odd_perfect_radical_of_ochem_rao_updated"
+      module: "Solution"
+      status: "proved"
+      note: "Pointwise hypotheses n > 10^2200 and 2*omega(n) + 55 <= Omega(n), surpassing 2^1000 at 5/8."
+    - source: "Descartes odd-spoof anti-spoof filter on N = 198585576189 = 22021 * 3003^2"
+      lean: "descartesSpoof_eleven_eighteenths_filter"
+      module: "Solution"
+      status: "proved"
+      note: "Certifies rad(N) = 3480477, ¬ Prime 22021, F^18 > 10^16 N^11, and strict rejection of 10^11, 2^37, 2^30, 2^23."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, lake comparator, and PalomarRegistry/PalomarTemplate.
+  Warm thanks to Pascal Ochem for his feedback encouraging strict focus on odd
+  perfect numbers and simultaneous strengthening of both the exponent and
+  explicit constant.
